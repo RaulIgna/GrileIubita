@@ -419,8 +419,8 @@ function startQuiz(mode, customQuestions = null) {
   if (customQuestions) {
     currentQuiz = customQuestions;
   } else if (mode === 'study') {
-    // Practice mode goes through all questions
-    currentQuiz = [...allQuestions];
+    // Practice mode goes through all questions, shuffled questions & answers
+    currentQuiz = prepareShuffledQuiz(allQuestions);
   } else if (mode === 'simulation') {
     // Exam mode pulls dynamic set of random questions
     const countSelect = document.getElementById('sim-question-count');
@@ -467,6 +467,40 @@ function startQuiz(mode, customQuestions = null) {
 function getRandomQuestions(num) {
   const shuffled = [...allQuestions].sort(() => 0.5 - Math.random());
   return shuffled.slice(0, Math.min(num, shuffled.length));
+}
+
+function prepareShuffledQuiz(questions) {
+  // Deep copy/clone to avoid mutating the original allQuestions objects
+  const cloned = questions.map(q => {
+    const clonedQ = {
+      ...q,
+      answers: [...q.answers]
+    };
+    
+    // Create indexed answers to track correct answer index after shuffling
+    const indexed = clonedQ.answers.map((ans, idx) => ({
+      ans,
+      isCorrect: idx === clonedQ.correct_answer
+    }));
+    
+    // Shuffle the answers using Fisher-Yates
+    for (let i = indexed.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [indexed[i], indexed[j]] = [indexed[j], indexed[i]];
+    }
+    
+    clonedQ.answers = indexed.map(item => item.ans);
+    clonedQ.correct_answer = indexed.findIndex(item => item.isCorrect);
+    return clonedQ;
+  });
+
+  // Shuffle the questions order using Fisher-Yates
+  for (let i = cloned.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+  }
+  
+  return cloned;
 }
 
 function renderQuestion() {
