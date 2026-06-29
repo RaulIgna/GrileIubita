@@ -1,0 +1,23 @@
+Total questions extracted: 190
+Missing correct answer:    6
+Question numbers not found (23): 9, 51, 52, 68, 77, 79, 80, 81, 84, 87, 90, 91, 93, 103, 104, 111, 132, 135, 152, 164, 181, 198, 209
+
+--- Questions missing correct answer ---
+  Q32: Teoria structurala:
+  Q70: Dezvoltarea socială cu relevanță asupra asistenjei sociale se bazează pe următoa
+  Q101: Istoricul social:
+  Q109: Etapa de dialog,
+  Q123: Abordarca participativă este:
+  Q205: Pentru studiile de caz, cel mai important rol al documentelor este;
+
+--- Sample: Q2 ---
+{
+  "number": 2,
+  "question": "Conform teoriei psihanalitice a personalitatii, clivajul este un mecanism de apărare ale Eului impotriva anxietatii care constă in:",
+  "answers": [
+    "idei nedorite asociate cu ceva pe care Eul vrea să-l protejeze si sunt asociate in mintea noastra altor persoane sau lucruri;",
+    "energie (preluată de la Sine) care este directionata către activitati nedorite (de obicei sexuale) si redirectionate către activități mai acceptabile;",
+    "idei si sentimente contradictorii tinute in compartimente mentale separate si aplicate diferitelor persoane sau situatii, ducând la rezultate inconsecvente."
+  ],
+  "correct_answer": 2
+}

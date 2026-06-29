@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iubita Grile - Quiz Simulator</title>
+  
+  <!-- Preload fonts for better performance and aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+  <!-- Dynamic Background Particle Container -->
+  <div class="bg-decorations">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- HEADER -->
+    <header class="app-header">
+      <div class="logo-area" id="btn-go-home">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path>
+          </svg>
+        </div>
+        <h1>Iubita<span>Grile</span></h1>
+      </div>
+      
+      <div class="header-actions">
+        <!-- Sound Toggle -->
+        <button class="icon-btn" id="btn-toggle-sound" title="Sunet Pornit/Oprit">
+          <svg class="sound-on-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+          <svg class="sound-off-icon hidden" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <line x1="23" y1="9" x2="17" y2="15"></line>
+            <line x1="17" y1="9" x2="23" y2="15"></line>
+          </svg>
+        </button>
+
+        <!-- Theme Toggle -->
+        <button class="icon-btn" id="btn-toggle-theme" title="Schimbă Tema">
+          <svg class="sun-icon hidden" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+          <svg class="moon-icon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content">
+      
+      <!-- SCREEN 1: WELCOME/HOME -->
+      <section id="screen-welcome" class="screen active">
+        <div class="welcome-hero">
+          <h2>Pregătește-te pentru examene cu stil</h2>
+          <p>Exersează grilele într-o platformă modernă, rapidă și intuitivă. Statistici în timp real, moduri de test flexibile și suport complet offline.</p>
+        </div>
+
+        <div class="dashboard-stats">
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+                <line x1="12" y1="17" x2="12.01" y2="17"></line>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stats-total-questions">-</span>
+              <span class="stat-label">Total Grile</span>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stats-answered-percentage">0%</span>
+              <span class="stat-label">Progres Rezolvare</span>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon yellow">
+              <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stats-bookmarked-count">0</span>
+              <span class="stat-label">Grile Salvate</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-selection">
+          <h3>Alege Modul de Învățare</h3>
+          
+          <div class="modes-grid">
+            <!-- Mode 1: Learn/Study -->
+            <div class="mode-card" id="mode-study">
+              <div class="mode-badge">Recomandat</div>
+              <div class="mode-icon purple">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none">
+                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                </svg>
+              </div>
+              <h4>Mod Exersare</h4>
+              <p>Parcurge toate întrebările în ritmul tău. Vezi răspunsul corect instantaneu și salvează grilele dificile.</p>
+              <button class="btn btn-primary">Start Exersare</button>
+            </div>
+
+            <!-- Mode 2: Simulation -->
+            <div class="mode-card" id="mode-simulation">
+              <div class="mode-icon blue">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+              </div>
+              <h4>Simulare Examen</h4>
+              <p>Generează un test cu număr limitat de întrebări, sub presiunea timpului. Răspunsurile se evaluează la final.</p>
+              <div class="select-wrapper">
+                <select id="sim-question-count">
+                  <option value="10">10 Întrebări</option>
+                  <option value="20">20 Întrebări</option>
+                  <option value="30" selected>30 Întrebări</option>
+                  <option value="50">50 Întrebări</option>
+                </select>
+              </div>
+              <button class="btn btn-secondary">Start Simulare</button>
+            </div>
+
+            <!-- Mode 3: Bookmarks -->
+            <div class="mode-card locked" id="mode-bookmarks">
+              <div class="mode-icon yellow">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none">
+                  <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <h4>Grile Salvate</h4>
+              <p>Revizuiește doar întrebările pe care le-ai adăugat la favorite în timpul sesiunilor anterioare.</p>
+              <button class="btn btn-outline" id="btn-start-bookmarks">Parcurge Favoritele</button>
+            </div>
+
+            <!-- Mode 4: Weak Areas -->
+            <div class="mode-card locked" id="mode-mistakes">
+              <div class="mode-icon red">
+                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="2" fill="none">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+              </div>
+              <h4>Corectare Greșeli</h4>
+              <p>Exersează din nou grilele la care ai răspuns greșit în trecut pentru a-ți îmbunătăți scorul.</p>
+              <button class="btn btn-outline" id="btn-start-mistakes">Corectează Greșelile</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 2: ACTIVE QUIZ -->
+      <section id="screen-quiz" class="screen">
+        <div class="quiz-layout">
+          <!-- Quiz Main Column -->
+          <div class="quiz-main">
+            
+            <!-- Progress & Stats Bar -->
+            <div class="quiz-info-bar">
+              <div class="quiz-timer hidden" id="quiz-timer-container">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <polyline points="12 6 12 12 16 14"></polyline>
+                </svg>
+                <span id="quiz-timer-value">30:00</span>
+              </div>
+              
+              <div class="quiz-progress-text">
+                Întrebarea <span id="current-question-num">1</span> din <span id="total-questions-num">0</span>
+              </div>
+
+              <div class="quiz-action-buttons">
+                <!-- Bookmark Button -->
+                <button class="action-toggle-btn" id="btn-bookmark" title="Salvează Întrebarea">
+                  <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>Salvează</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Segmented Progress Bar -->
+            <div class="quiz-progress-track">
+              <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-container" id="question-container">
+              <div class="question-index-tag" id="question-id-tag">Grila #1</div>
+              <h3 class="question-text" id="question-text">Se încarcă întrebarea...</h3>
+              
+              <div class="answers-list" id="answers-list">
+                <!-- Answers will be generated dynamically -->
+              </div>
+            </div>
+
+            <!-- Quiz Navigation Controls -->
+            <div class="quiz-nav-footer">
+              <button class="btn btn-outline btn-nav" id="btn-prev-question">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+                Înapoi
+              </button>
+              
+              <button class="btn btn-primary btn-nav" id="btn-submit-exam" style="display: none;">
+                Finalizează Testul
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                </svg>
+              </button>
+
+              <button class="btn btn-outline btn-nav" id="btn-show-grid" title="Deschide Navigatorul de Întrebări">
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                  <rect x="3" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="3" width="7" height="7"></rect>
+                  <rect x="14" y="14" width="7" height="7"></rect>
+                  <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+                Toate Grilele
+              </button>
+
+              <button class="btn btn-primary btn-nav" id="btn-next-question">
+                Înainte
+                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Instant Feedback Panel (Practice Mode Only) -->
+            <div class="feedback-panel hidden" id="feedback-panel">
+              <div class="feedback-status">
+                <span class="badge" id="feedback-badge">Corect!</span>
+              </div>
+              <p class="feedback-message" id="feedback-message"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: RESULTS -->
+      <section id="screen-results" class="screen">
+        <div class="results-container">
+          <div class="results-header">
+            <h2>Rezultatele Testului</h2>
+            <p id="results-subtitle">Felicitări pentru finalizarea testului!</p>
+          </div>
+
+          <div class="results-dashboard">
+            <!-- Animated circular progress -->
+            <div class="results-chart-box">
+              <div class="circular-progress">
+                <svg class="progress-ring" width="180" height="180">
+                  <circle class="progress-ring-bg" stroke="rgba(255,255,255,0.06)" stroke-width="12" fill="transparent" r="75" cx="90" cy="90"></circle>
+                  <circle class="progress-ring-bar" id="results-ring-bar" stroke="var(--accent-purple)" stroke-dasharray="471.2" stroke-dashoffset="471.2" stroke-width="12" stroke-linecap="round" fill="transparent" r="75" cx="90" cy="90"></circle>
+                </svg>
+                <div class="progress-value-container">
+                  <span id="results-score-percent">0%</span>
+                  <span id="results-score-fraction">0 / 0</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stats breakdown -->
+            <div class="results-stats-grid">
+              <div class="result-stat-card">
+                <span class="stat-val green" id="results-stat-correct">0</span>
+                <span class="stat-lbl">Răspunsuri Corecte</span>
+              </div>
+              <div class="result-stat-card">
+                <span class="stat-val red" id="results-stat-wrong">0</span>
+                <span class="stat-lbl">Răspunsuri Greșite</span>
+              </div>
+              <div class="result-stat-card">
+                <span class="stat-val gray" id="results-stat-unanswered">0</span>
+                <span class="stat-lbl">Necompletate</span>
+              </div>
+              <div class="result-stat-card">
+                <span class="stat-val blue" id="results-stat-time">0m 0s</span>
+                <span class="stat-lbl">Timp Total</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Action buttons -->
+          <div class="results-actions">
+            <button class="btn btn-primary" id="btn-results-retry">Reîncearcă Testul</button>
+            <button class="btn btn-secondary" id="btn-results-retry-wrong" style="display: none;">Reîncearcă Cele Greșite</button>
+            <button class="btn btn-outline" id="btn-results-home">Înapoi la Ecranul Principal</button>
+          </div>
+
+          <!-- Detailed review of answers -->
+          <div class="results-review-section">
+            <h3>Revizuiește Întrebările</h3>
+            <div class="review-filters">
+              <button class="filter-btn active" data-filter="all">Toate (<span id="cnt-filter-all">0</span>)</button>
+              <button class="filter-btn green" data-filter="correct">Corecte (<span id="cnt-filter-correct">0</span>)</button>
+              <button class="filter-btn red" data-filter="wrong">Greșite (<span id="cnt-filter-wrong">0</span>)</button>
+              <button class="filter-btn gray" data-filter="unanswered">Necompletate (<span id="cnt-filter-unanswered">0</span>)</button>
+            </div>
+            
+            <div class="review-list" id="review-list-container">
+              <!-- Review cards generated dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- NAVIGATION DRAWER / MODAL FOR ALL QUESTIONS -->
+  <div class="modal-overlay" id="grid-modal">
+    <div class="modal-container">
+      <div class="modal-header">
+        <h3>Navigator Grile</h3>
+        <button class="icon-btn" id="btn-close-grid" title="Închide Navigatorul">
+          <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-legend">
+        <div class="legend-item"><span class="dot unanswered"></span> Necitit</div>
+        <div class="legend-item"><span class="dot active"></span> Curentă</div>
+        <div class="legend-item"><span class="dot correct"></span> Corect</div>
+        <div class="legend-item"><span class="dot wrong"></span> Greșit</div>
+        <div class="legend-item"><span class="dot filled"></span> Răspuns dat (Simulare)</div>
+      </div>
+      <div class="modal-body">
+        <div class="question-grid" id="question-grid-container">
+          <!-- Grid numbers will be generated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast for feedback notifications -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
